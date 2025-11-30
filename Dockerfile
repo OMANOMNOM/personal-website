@@ -13,8 +13,8 @@ WORKDIR /backend/personalwebsite
 COPY ./scripts /scripts
 RUN chmod +x /scripts/*
 
-run mkdir -p /vol/web/media
-run mkdir -p /vol/web/static
+RUN mkdir -p /vol/web/media
+RUN mkdir -p /vol/web/static
 
 # Here we create a new user, this is the user that will run the webserver. In the event the webapp is hacked
 # They will only only be this user and not admin user. 
