@@ -1,5 +1,3 @@
-version: '3.7'
-
 services:
   app:
     build:
@@ -17,8 +15,8 @@ services:
     restart: always
     volumes:
       - static_data:/vol/static
-      - certbot_web:/vol/www
-      - proxy_dhparams:/vol/proxy
+      - certbot-web:/vol/www
+      - proxy-dhparams:/vol/proxy
       - certbot-certs:/etc/letsencrypt
     ports:
       - "80:80"
@@ -36,13 +34,13 @@ services:
       - DOMAIN=${DOMAIN}
       - EMAIL=${ACME_DEFAULT_EMAIL}
     volumes:
-      - certbot_web:/vol/www
-      - certbot-certs:/etc/letsencrypt
+      - certbot-web:/vol/www
+      - certbot-certs:/etc/letsencrypt/
     depends_on:
       - proxy
 
 volumes:
   static_data:
-  certbot_web:
-  proxy_dhparams:
-  certbot_certs:
+  certbot-web:
+  proxy-dhparams:
+  certbot-certs:
