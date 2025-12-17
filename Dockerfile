@@ -21,4 +21,4 @@ RUN chown -R user:user /vol
 RUN chmod -R 755 /vol/web
 USER user
 
-CMD ["gunicorn", "--bind", ":8000", "--workers", "4", "--threads", "2", "app.wsgi:application"]
+CMD ["gunicorn", "--bind", ":8000", "--workers", "4", "--threads", "2", "personalwebsite.wsgi:application"]
