@@ -1,11 +1,17 @@
 FROM nginxinc/nginx-unprivileged:1-alpine
 
-COPY ./default.conf /etc/nginx/conf.d/default.conf
-COPY ./gunicorn_params /etc/nginx/gunicorn_params
+COPY ./nginx/* /etc/nginx/
+COPY ./run.sh /run.sh
+
+ENV APP_HOST=web
+ENV APP_PORT=9000
 
 USER root 
 
-RUN mkdir -p /vol/static
-RUN chmod 755 /vol/static
+RUN apk add --no-cache openssl bash
+RUN chmod +x /run.sh
 
-USER nginx
+VOLUME /vol/static
+VOLUME /vol/www
+
+CMD ["/run.sh"]

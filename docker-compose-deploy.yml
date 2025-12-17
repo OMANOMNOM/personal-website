@@ -4,6 +4,7 @@ services:
   app:
     build:
       context: .
+    restart: always
     volumes:
      - static_data:/vol/web
     environment:
@@ -13,13 +14,35 @@ services:
   proxy:
     build:
       context: ./proxy
+    restart: always
     volumes:
       - static_data:/vol/static
+      - certbot_web:/vol/www
+      - proxy_dhparams:/vol/proxy
+      - certbot-certs:/etc/letsencrypt
     ports:
-      - "8080:8080"
+      - "80:80"
+      - 443:443
     depends_on:
       - app 
+    environment:
+      - DOMAIN=${DOMAIN}jj
+
+  certbot:
+    build:
+      context: ./proxy/certbot
+    command: echo "Skipping..."
+    environment:
+      - DOMAIN=${DOMAIN}
+      - EMAIL=${ACME_DEFAULT_EMAIL}
+    volumes:
+      - certbot_web:/vol/www
+      - certbot-certs:/etc/letsencrypt
+    depends_on:
+      - proxy
 
 volumes:
   static_data:
-  
+  certbot_web:
+  proxy_dhparams:
+  certbot_certs:
