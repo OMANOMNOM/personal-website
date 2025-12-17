@@ -1,4 +1,4 @@
-FROM nginxinc/nginx-unprivileged:1-alpine
+FROM nginx:1.23.0-alpine
 
 COPY ./nginx/* /etc/nginx/
 COPY ./run.sh /run.sh
