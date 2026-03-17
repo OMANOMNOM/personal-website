@@ -1,6 +1,6 @@
 FROM python:3.13-alpine
 
-ENV PATH="/scripts:${PATH}"
+ENV PYTHONUNBUFFERED=1
 
 COPY ./requirements.txt /requirements.txt
 RUN apk add --update --no-cache --virtual .tmp gcc libc-dev linux-headers
@@ -10,8 +10,6 @@ RUN apk del .tmp
 RUN mkdir /app
 COPY ./backend/personalwebsite /backend/personalwebsite
 WORKDIR /backend/personalwebsite 
-COPY ./scripts /scripts
-RUN chmod +x /scripts/*
 
 RUN mkdir -p /vol/web/media
 RUN mkdir -p /vol/web/static
@@ -23,4 +21,4 @@ RUN chown -R user:user /vol
 RUN chmod -R 755 /vol/web
 USER user
 
-CMD ["entrypoint.sh"]
+CMD ["gunicorn", "--bind", ":8000", "--workers", "4", "--threads", "2", "personalwebsite.wsgi:application"]
