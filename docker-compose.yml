@@ -7,6 +7,6 @@ services:
     - "8000:8000"
     volumes:
     - ./backend/personalwebsite:/backend/personalwebsite
-    command: sh -c "python manage.py runserver 0.0.0.0:8000"
+    command: sh -c "python manage.py runserver 0.0.0.0:8000 --settings=personalwebsite.settings.settings_dev"
     environment:
       - DEBUG=1
